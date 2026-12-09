@@ -1,6 +1,7 @@
 package com.shuffle4android
 
 import android.app.Activity
+import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
@@ -63,7 +64,7 @@ private enum class FolderChoice { SOURCE, TARGET }
 private fun ShuffleSyncScreen() {
     val context = LocalContext.current
     val preferences = remember {
-        context.getSharedPreferences("shuffle_sync", ComponentActivity.MODE_PRIVATE)
+        context.getSharedPreferences("shuffle_sync", Context.MODE_PRIVATE)
     }
     val scope = rememberCoroutineScope()
 
@@ -320,4 +321,3 @@ private fun FolderCard(
         }
     }
 }
-
